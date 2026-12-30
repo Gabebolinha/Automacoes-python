@@ -4,7 +4,7 @@ from urllib.parse import urljoin
 from openpyxl import Workbook
 from openpyxl.styles import Font, Alignment
 
-# ANTES do while: cria a planilha e o cabeçalho
+# antes do while cria a planilha e o cabeçalho
 planilha = Workbook()
 aba = planilha.active
 aba.append(["autor", "frase", "tags"])
@@ -29,13 +29,13 @@ while url:
     else:
         url = None
 
-# DEPOIS do while: arruma a aparência e salva
+# depois do while arruma a aparência e salva
 aba.column_dimensions["A"].width = 25
 aba.column_dimensions["B"].width = 80
 aba.column_dimensions["C"].width = 40
 
 for celula in aba[1]:
-    celula.font = Font(bold=True)                      # cabeçalho em negrito
+    celula.font = Font(bold=True)                      # cabeçalho em negrito(fonte, basicamente)
 
 for linha in aba.iter_rows():                          # passa por todas as linhas
     for celula in linha:

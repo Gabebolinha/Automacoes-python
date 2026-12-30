@@ -7,7 +7,7 @@ url = "https://quotes.toscrape.com"
 
 with open("frases.csv", "w", newline="", encoding="utf-8-sig") as arquivo:
     escritor = csv.writer(arquivo, delimiter=";")
-    escritor.writerow(["autor", "frase", "tags"])            # títulos, uma vez só
+    escritor.writerow(["autor", "frase", "tags"])            # títulos
 
     while url:
         resposta = requests.get(url, timeout=10)
